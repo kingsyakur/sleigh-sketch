@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff7ed">
+  <meta name="description" content="A festive drawing and guessing party game. Pick up a pencil, invite your friends, and sleigh the sketch.">
+  <title>Sleigh Sketch — The holiday drawing game</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="./" aria-label="Sleigh Sketch home"><span class="brand-icon" aria-hidden="true">✎</span> Sleigh Sketch</a>
+      <div class="nav-end"><span class="event-tag">✳ NETLIFY UNWRAPPED</span><button class="ghost" id="show-hall"><span aria-hidden="true">✦</span> Hall of Fame</button></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="landing">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> THE HOLIDAY DRAWING GAME</p>
+          <h1>Sleigh<br><em>Sketch<span>.</span></em></h1>
+          <p class="hero-description">Bad at drawing? <strong>Perfect.</strong> Sketch festive prompts, race to guess, and crown the fastest elf in the room.</p>
+          <div class="hero-meta"><span>✷ 2–10 players</span><span>✷ No sign-up</span><span>✷ Solo mode, too</span></div>
+        </div>
+        <div class="poster" aria-hidden="true">
+          <div class="poster-top"><span>FIG. 01</span><span>✦</span><span>ELF STUDIES</span></div>
+          <svg viewBox="0 0 420 281" fill="none">
+            <path d="M74 83l12-9m-10 24 22 2m-15 14 11 9M318 162l29-4m-27 19 16 10m-25 4 5 13" stroke="#ffbb65" stroke-width="4" stroke-linecap="round"/>
+            <path d="M97 187c24 6 95 14 143 11 27-1 56-21 76-28m-203 31c58 14 120 16 176-2 14-5 24-9 34-16" stroke="#e08c9f" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/>
+            <path d="M155 113c-5-18-8-38-11-53m13 40c-20 1-36-10-45-22m32-16 9-17m107 61c14-14 20-33 24-57m-15 48c25-4 38-10 48-23m-34-13-10-16" stroke="#e5925e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M157 126c-22-11-38-12-52-3 9 20 25 26 42 24m108-23c25-9 48-8 60 0-9 17-29 24-49 19" fill="#ffba8b" stroke="#ffba8b" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M138 156c-1-34 27-58 67-61 42-3 72 21 72 56 0 34-28 53-69 53-42 0-69-16-70-48Z" fill="#ffd4ad" stroke="#fff1d6" stroke-width="4"/>
+            <path d="M153 184c12-22 38-30 58-30 23 0 44 10 54 26-14 17-32 24-57 24-22 0-42-7-55-20Z" fill="#ffebce"/>
+            <path d="M179 146v4m58-5v4m-35 35c5 5 12 4 17-2" stroke="#2e2640" stroke-width="5" stroke-linecap="round"/>
+            <path d="M194 161c0-6 7-10 15-10 9 0 15 4 15 10 0 5-6 10-15 10-8 0-15-5-15-10Z" fill="#f44e64"/>
+            <path d="m154 123 3-15 43-34 35 6 29 31c-30-3-73 1-110 12Z" fill="#fa5672"/>
+            <path d="M153 119c34-16 74-18 110-9" stroke="#fff1d6" stroke-width="11" stroke-linecap="round"/>
+            <circle cx="202" cy="71" r="9" fill="#fff1d6"/>
+            <path d="M68 149v24m-12-12h24m277-69v26m-13-13h26m-64 122v16m-8-8h16m-192-12v20m-10-10h20" stroke="#ffcf79" stroke-width="3" stroke-linecap="round"/>
+            <path d="M124 184c5 24 16 49 70 50 27 0 64-3 77-29" stroke="#e08c9f" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 6"/>
+            <path d="m51 48 7 3m255-15 6 5m49 155 5-5m-275 26 4-6" stroke="#fff1d6" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div class="poster-bottom"><span>Made of merry squiggles</span><span>✷</span></div>
+        </div>
+      </div>
+      <div class="mode-grid">
+        <section class="card party-card">
+          <div class="card-label"><span class="tile pink">✎</span><div><p class="kicker">01 / PLAY WITH FRIENDS</p><h2>Start a party</h2></div></div>
+          <form id="profile">
+            <div class="field-row">
+              <label for="name">Your name<input id="name" maxlength="20" placeholder="e.g. Jingle" required autocomplete="nickname"></label>
+              <div class="avatar-field"><span class="field-label">Pick an avatar</span><div id="avatars" aria-label="Pick an avatar" role="group"></div></div>
+            </div>
+            <p id="entry-error" role="status" class="error" hidden></p>
+            <div class="actions"><button class="primary" id="create" value="create">Create room <span aria-hidden="true">↗</span></button><button class="secondary" id="join-toggle" type="button" aria-expanded="false" aria-controls="join-fields">Join room</button></div>
+            <div id="join-fields" class="join-fields" hidden>
+              <label for="room-code">Four-letter room code<input id="room-code" maxlength="4" placeholder="ABCD" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+              <button class="secondary" value="join" id="join">Join party <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+        </section>
+        <section class="card solo-card">
+          <div class="card-label"><span class="tile gold">✦</span><div><p class="kicker">02 / PLAY SOLO</p><h2>Guess the Elf</h2></div></div>
+          <p>Watch a mystery doodle come to life, then guess what the elf drew. No room or teammates needed.</p>
+          <button id="start-solo" class="secondary">Play solo <span aria-hidden="true">→</span></button>
+        </section>
+      </div>
+    </section>
+    <section id="room" hidden>
+      <div class="game-heading">
+        <div><button id="leave-room" class="back">← Back to home</button><p class="kicker">THE DRAWING WORKSHOP</p><h1 id="room-title">Party room</h1></div>
+        <div class="room-badge"><div><span>ROOM CODE</span><strong id="badge-code"></strong></div><button id="copy-room" class="secondary">Copy invite</button></div>
+      </div>
+      <p id="room-status" class="status" role="status" hidden></p>
+      <div class="play-grid">
+        <div class="game-card">
+          <div id="waiting" class="waiting">
+            <span class="tile pink" aria-hidden="true">✎</span>
+            <h2>Gather your elves</h2>
+            <p>Share the room link with a friend, or open it in a second tab and join with a different name.</p>
+            <div class="actions"><button id="start-game" class="primary">Start game →</button><a id="second-tab" class="secondary" target="_blank" rel="noopener">Open second player ↗</a></div>
+            <p class="waiting-note" id="waiting-note"></p>
+          </div>
+          <div id="drawing" hidden>
+            <div class="board-top"><div><p class="kicker" id="round-label"></p><h2 id="round-title"></h2><p id="word"></p></div><div id="timer" class="timer"></div></div>
+            <div class="timer-track"><div id="timer-fill"></div></div>
+            <canvas id="board" width="960" height="600" aria-label="Shared drawing canvas"></canvas>
+            <div class="board-bottom" id="tools" hidden><div id="colors" role="group" aria-label="Ink color"></div><div id="widths" role="group" aria-label="Brush width"></div><div class="tool-actions"><button id="undo" class="ghost" type="button">↶ Undo</button><button id="clear" class="ghost" type="button">Clear</button></div></div>
+            <div id="viewer-note" class="board-bottom"></div>
+          </div>
+          <div id="finished" class="waiting" hidden>
+            <span class="tile gold" aria-hidden="true">★</span><h2>That’s a wrap!</h2>
+            <p>The finest festive scribblers in the workshop:</p><ol id="podium"></ol>
+            <button id="play-again" class="primary">Play again →</button>
+          </div>
+        </div>
+        <aside class="game-side">
+          <section class="card players-card"><div class="side-label"><h2>Players</h2><span id="player-count"></span></div><ul id="players"></ul></section>
+          <section id="chat" class="card" hidden><div class="side-label"><h2>Guesses</h2><span>✷</span></div><ol id="messages" aria-live="polite"></ol><form id="guess-form"><label class="sr-only" for="guess">Your guess</label><input id="guess" maxlength="100" autocomplete="off" placeholder="Type a guess…"><button class="primary" type="submit" aria-label="Send guess">→</button></form></section>
+        </aside>
+      </div>
+    </section>
+    <section id="solo" hidden>
+      <div class="game-heading"><div><button id="leave-solo" class="back">← Back to home</button><p class="kicker">SOLO / THE ELF’S SKETCHBOOK</p><h1>Guess the Elf</h1></div><span id="solo-progress" class="event-tag"></span></div>
+      <div class="play-grid solo-grid">
+        <div class="game-card"><div class="board-top"><div><p class="kicker">MYSTERY DOODLE</p><h2 id="doodle-title">Sharpening the pencil…</h2></div><span class="tile gold" aria-hidden="true">✦</span></div><canvas id="doodle-board" width="960" height="600" aria-label="Animated mystery drawing"></canvas><div class="board-bottom"><button id="replay" class="ghost">↶ Replay</button></div></div>
+        <section class="card solo-side"><p class="kicker">YOUR TURN TO GUESS</p><h2>What did the elf draw?</h2><form id="solo-guess-form"><label class="sr-only" for="solo-guess">Your guess</label><input id="solo-guess" placeholder="Type a guess…" maxlength="100" autocomplete="off"><button class="primary">Guess →</button></form><p id="solo-feedback" class="status" role="status"></p><div class="actions"><button id="hint" class="ghost">Get a hint</button><button id="skip" class="ghost">Reveal answer</button><button id="next-doodle" class="secondary" hidden>Next doodle →</button><button id="retry-solo" class="secondary" hidden>Try again</button></div></section>
+      </div>
+    </section>
+    <footer><span><b>✎ Sleigh Sketch</b> · Made for Netlify Unwrapped</span><details><summary>✳ Powered by Netlify Server</summary><p>Netlify Server keeps every room’s drawing, guesses and timer in sync over WebSockets. Netlify Blobs stores finished multiplayer scores after the server goes to sleep. Solo doodles come from the same server, no matchmaking needed.</p></details></footer>
+  </main>
+  <dialog id="hall"><div class="side-label"><h2>Hall of Fame</h2><form method="dialog"><button class="ghost" aria-label="Close Hall of Fame">✕</button></form></div><p id="hall-status" class="status" role="status"></p><ol id="hall-scores"></ol></dialog>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
