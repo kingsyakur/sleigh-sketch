@@ -11,6 +11,25 @@ const invite = (code: string) => {
   url.searchParams.set('room', code)
   return url.href
 }
+const seatKey = (code: string) => `sleigh-sketch:seat:${code}`
+function savedSeat(code: string) {
+  try {
+    const token = sessionStorage.getItem(seatKey(code))
+    if (token && /^[a-f0-9-]{36}$/.test(token)) return token
+  } catch {}
+}
+function saveSeat(code: string, token?: string) {
+  try {
+    if (token) sessionStorage.setItem(seatKey(code), token)
+    else sessionStorage.removeItem(seatKey(code))
+  } catch {}
+}
+function setRoomURL(code?: string) {
+  const url = new URL(location.href)
+  if (code) url.searchParams.set('room', code)
+  else url.searchParams.delete('room')
+  if (url.href !== location.href) history.replaceState(history.state, '', url)
+}
 
 export function initRoom(show: (view: Screen) => void) {
   const board = el<HTMLCanvasElement>('board')
@@ -92,13 +111,17 @@ export function initRoom(show: (view: Screen) => void) {
       roomCode.focus()
       return
     }
-    status('entry-error', 'Opening the workshop…')
-    button('start-solo').disabled = true
-    connect({ type: joining ? 'join' : 'create', token: crypto.randomUUID(), code: roomCode.value, name: input('name').value, avatar })
+    const code = roomCode.value
+    const token = joining ? savedSeat(code) : undefined
+    connect(token
+      ? { type: 'resume', code, token }
+      : { type: joining ? 'join' : 'create', token: crypto.randomUUID(), code, name: input('name').value, avatar })
   }
 
   function connect(entry: Entry) {
     clearTimeout(retry)
+    button('start-solo').disabled = true
+    if (!state) status('entry-error', entry.type === 'resume' ? 'Rejoining your room…' : 'Opening the workshop…')
     const previous = connection
     const url = new URL('/api/room', location.href)
     url.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:'
@@ -113,6 +136,7 @@ export function initRoom(show: (view: Screen) => void) {
         if (state && message.code !== 'missing') {
           status('room-status', message.text)
         } else {
+          if (entry.type === 'resume' && entry.code && message.code === 'missing') saveSeat(entry.code)
           leave()
           status('entry-error', message.text)
         }
@@ -121,6 +145,10 @@ export function initRoom(show: (view: Screen) => void) {
         status('entry-error', '')
         status('room-status', '')
         const first = !state
+        if (first) {
+          saveSeat(message.room.code, entry.token)
+          setRoomURL(message.room.code)
+        }
         render(message.room)
         if (first) show('room')
       } else if (message.type === 'ink') {
@@ -141,12 +169,16 @@ export function initRoom(show: (view: Screen) => void) {
     socket.onclose = event => {
       if (connection !== socket) return
       if (!state || event.code === 4001) {
+        if (event.code === 4001) {
+          const code = state?.code ?? entry.code
+          if (code) saveSeat(code)
+        }
         leave()
         status('entry-error', event.code === 4001 ? 'This seat is open in another tab.' : 'Could not reach the workshop. Please try again.')
         return
       }
       status('room-status', event.code === 1012 ? 'The workshop is restarting. Rejoining…' : 'Connection lost. Rejoining your room…')
-      const resume: Entry = { ...entry, type: 'resume', code: state.code }
+      const resume: Entry = { type: 'resume', token: entry.token, code: state.code }
       const delay = attempt++ === 0 && event.code === 1012 ? 0 : Math.min(800 * 2 ** Math.min(attempt - 1, 4), 8000)
       retry = setTimeout(() => connect(resume), delay)
     }
@@ -259,7 +291,10 @@ export function initRoom(show: (view: Screen) => void) {
     }
   }
 
-  button('leave-room').onclick = leave
+  button('leave-room').onclick = () => {
+    setRoomURL()
+    leave()
+  }
   button('copy-room').onclick = async () => {
     if (!state) return
     const url = invite(state.code)
@@ -317,5 +352,9 @@ export function initRoom(show: (view: Screen) => void) {
     cancelAnimationFrame(frame)
     flush()
     stopStroke()
+  }
+  if (requested && /^[A-Z]{4}$/.test(requested)) {
+    const token = savedSeat(requested)
+    if (token) connect({ type: 'resume', code: requested, token })
   }
 }

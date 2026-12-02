@@ -6,6 +6,7 @@ import type { Hall } from './protocol.ts'
 
 function show(view: 'landing' | 'room' | 'solo') {
   for (const screen of ['landing', 'room', 'solo']) el(screen).hidden = screen !== view
+  document.body.scrollTop = 0
   window.scrollTo({ top: 0, behavior: 'instant' })
 }
 

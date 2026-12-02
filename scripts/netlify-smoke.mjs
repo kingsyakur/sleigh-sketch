@@ -98,6 +98,22 @@ try {
   for (let round = 2; round <= 4; round++) {
     ;[jingle, merry] = await Promise.all([roomAt(a, 'draw', round), roomAt(b, 'draw', round)])
     assert.equal(jingle.artist, round % 2 ? jingle.you : merry.you)
+    if (round === 2) {
+      const prompt = merry.prompt
+      b.send(ink)
+      await a.take(m => m.type === 'ink', 'second-round stroke')
+      b.socket.close()
+      await a.take(m => m.type === 'state' && m.room.players.some(p => p.id === original && !p.online), 'scoring player disconnect')
+      b = client()
+      await b.opened
+      b.send({ type: 'resume', code, token: seat.token })
+      merry = await roomAt(b, 'draw', 2)
+      assert.equal(merry.you, original)
+      assert.equal(merry.prompt, prompt)
+      assert.deepEqual(merry.ink[0].points, ink.points)
+      assert.equal(merry.players.find(p => p.id === original).score, revealed.players.find(p => p.id === original).score)
+      console.log('✓ Token-only resume restored the same artist, drawing and points mid-game')
+    }
     const [artist, guesser] = jingle.prompt ? [jingle, b] : [merry, a]
     guesser.send({ type: 'guess', text: artist.prompt })
     await roomAt(guesser, 'reveal', round)
